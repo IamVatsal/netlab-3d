@@ -13,6 +13,10 @@ NetLab 3D is an interactive network laboratory for building and observing simula
 - Use built-in scenarios, undo/redo edits, and import or export topology JSON files.
 - Sign in with Google to save and load topologies in Firebase.
 
+## Live Site
+
+[LIVE SITE](https://netlab3d.vatsal.live/)
+
 ## Getting started
 
 ### Requirements
@@ -97,3 +101,5 @@ src/
 ```
 
 The frontend is built with React, TypeScript, Vite, Tailwind CSS, and Three.js. Firebase Authentication and Cloud Firestore provide optional account and cloud-save functionality.
+
+Made With Love ❤️ By Vatsal
