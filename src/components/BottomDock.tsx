@@ -159,8 +159,8 @@ export const BottomDock: React.FC<BottomDockProps> = ({
       {/* Main Dock Surface (Solid dark indigo, zero backdrop-filter over WebGL) */}
       <div className="bg-[#1a2035] border border-[#2f3a5f] rounded-xl shadow-2xl overflow-hidden">
         {/* Compact Tab Strip + Live Numeric Summary */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 bg-[#161b2e] border-b border-[#283254]">
-          <div className="flex items-center gap-1">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-3 sm:px-4 py-2 bg-[#161b2e] border-b border-[#283254] min-w-0">
+          <div className="flex items-center gap-1 w-full md:w-auto min-w-0 overflow-x-auto touch-pan-x touch-pan-y pb-0.5 md:pb-0">
             {(
               [
                 ['lab', 'Simulation'],
@@ -184,9 +184,9 @@ export const BottomDock: React.FC<BottomDockProps> = ({
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 w-full md:w-auto min-w-0">
             {/* Undo / Redo */}
-            <div className="flex items-center gap-1 border-r border-[#2b3556] pr-3">
+            <div className="flex items-center gap-1 border-r border-[#2b3556] pr-2.5 shrink-0">
               <button
                 type="button"
                 onClick={onUndo}
@@ -209,29 +209,29 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               </button>
             </div>
 
-            {/* Unboxed clean tabular metrics */}
-          <div className="flex items-center gap-3 text-xs text-slate-300 font-mono-tabular whitespace-nowrap">
-            <span>
-              Success <strong className="text-emerald-400">{stats.successRatePct}%</strong>
-            </span>
-            <span aria-hidden="true" className="text-slate-600">·</span>
-            <span>
-              Sent <strong className="text-slate-100">{stats.packetsSent}</strong>
-            </span>
-            <span aria-hidden="true" className="text-slate-600">·</span>
-            <span>
-              Delay <strong className="text-sky-300">{stats.avgDelayMs} ms</strong>
-            </span>
-            <span aria-hidden="true" className="text-slate-600">·</span>
-            <span>
-              Paths <strong className="text-emerald-400">{stats.healthyLinks}/{stats.totalLinks}</strong>
-            </span>
+            {/* Unboxed clean tabular metrics (horizontally scrollable on narrow screens) */}
+            <div className="flex items-center gap-2.5 text-xs text-slate-300 font-mono-tabular whitespace-nowrap min-w-0 flex-1 md:flex-initial overflow-x-auto touch-pan-x touch-pan-y pb-0.5 md:pb-0 pr-1">
+              <span className="shrink-0">
+                Success <strong className="text-emerald-400">{stats.successRatePct}%</strong>
+              </span>
+              <span aria-hidden="true" className="text-slate-600 shrink-0">·</span>
+              <span className="shrink-0">
+                Sent <strong className="text-slate-100">{stats.packetsSent}</strong>
+              </span>
+              <span aria-hidden="true" className="text-slate-600 shrink-0">·</span>
+              <span className="shrink-0">
+                Delay <strong className="text-sky-300">{stats.avgDelayMs} ms</strong>
+              </span>
+              <span aria-hidden="true" className="text-slate-600 shrink-0">·</span>
+              <span className="shrink-0">
+                Paths <strong className="text-emerald-400">{stats.healthyLinks}/{stats.totalLinks}</strong>
+              </span>
             </div>
           </div>
         </div>
 
         {/* Dock Body */}
-        <div className="p-3.5 max-h-[240px] overflow-y-auto">
+        <div className="p-3.5 max-h-[240px] overflow-y-auto overflow-x-auto touch-pan-x touch-pan-y min-w-0">
           {activeTab === 'lab' && (
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
               {/* Noise Slider */}
@@ -257,7 +257,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               </div>
 
               {/* Protocol, Routing, Queue Selectors */}
-              <div className="md:col-span-5 grid grid-cols-3 gap-2">
+              <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-2 min-w-0">
                 <div>
                   <label className="block text-[11px] text-slate-400 mb-1">
                     Transport
@@ -305,7 +305,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               </div>
 
               {/* Actions */}
-              <div className="md:col-span-3 flex flex-wrap gap-1.5 justify-end">
+              <div className="md:col-span-3 flex flex-wrap gap-1.5 justify-start md:justify-end min-w-0">
                 <button
                   type="button"
                   onClick={onStartTcpHandshake}
@@ -508,7 +508,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
                     </div>
 
                     {/* Editable Name, IP, and MAC */}
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <div>
                         <label className="block text-[11px] text-slate-400 mb-1">
                           Device Name
@@ -599,12 +599,12 @@ export const BottomDock: React.FC<BottomDockProps> = ({
                   </div>
 
                   {/* Node Routing Table */}
-                  <div className="md:col-span-6">
+                  <div className="md:col-span-6 min-w-0">
                     <div className="text-[11px] font-medium text-slate-400 mb-1">
                       Routing Table ({routingAlgorithm})
                     </div>
-                    <div className="bg-[#14192b] border border-[#2a3354] rounded-lg overflow-hidden max-h-[115px] overflow-y-auto">
-                      <table className="w-full text-left text-xs font-mono-tabular">
+                    <div className="bg-[#14192b] border border-[#2a3354] rounded-lg overflow-x-auto overflow-y-auto touch-pan-x touch-pan-y max-h-[115px]">
+                      <table className="w-full min-w-[400px] text-left text-xs font-mono-tabular whitespace-nowrap">
                         <thead className="bg-[#1b223a] text-slate-400">
                           <tr>
                             <th className="px-2.5 py-1 font-medium">Destination</th>
@@ -668,7 +668,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
                     </div>
                   </div>
 
-                  <div className="md:col-span-5 grid grid-cols-3 gap-2">
+                  <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-2 min-w-0">
                     <div>
                       <label className="block text-[11px] text-slate-400 mb-1">
                         Transfer Mode
@@ -774,21 +774,21 @@ export const BottomDock: React.FC<BottomDockProps> = ({
           )}
 
           {activeTab === 'compare' && (
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
+            <div className="space-y-2 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs text-slate-300">
                   Benchmarking routing protocols on current topology ({protocol}, {queueAlgorithm}, {globalNoise}% noise)
                 </span>
                 <button
                   type="button"
                   onClick={onRunComparison}
-                  className="px-3 py-1 text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white rounded cursor-pointer"
+                  className="px-3 py-1 text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white rounded cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Re-run Benchmark
                 </button>
               </div>
-              <div className="bg-[#14192b] border border-[#2a3354] rounded-lg overflow-hidden">
-                <table className="w-full text-left text-xs font-mono-tabular">
+              <div className="bg-[#14192b] border border-[#2a3354] rounded-lg overflow-x-auto touch-pan-x touch-pan-y max-w-full">
+                <table className="w-full min-w-[560px] text-left text-xs font-mono-tabular whitespace-nowrap">
                   <thead className="bg-[#1b223a] text-slate-400">
                     <tr>
                       <th className="px-3 py-1.5 font-medium">Algorithm</th>

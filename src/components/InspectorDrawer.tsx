@@ -51,18 +51,18 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
             </div>
 
             {/* L2 Ethernet Header */}
-            <div className="bg-[#13182a] border border-[#273052] rounded-lg p-2.5 space-y-1">
+            <div className="bg-[#13182a] border border-[#273052] rounded-lg p-2.5 space-y-1 overflow-x-auto">
               <div className="text-[11px] font-semibold text-slate-400">
                 Layer 2 · Data Link Frame
               </div>
-              <div className="grid grid-cols-2 gap-2 text-xs font-mono-tabular text-slate-200">
-                <div>Src MAC: {active.srcMac}</div>
-                <div>Dst MAC: {active.dstMac}</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-mono-tabular text-slate-200">
+                <div className="truncate">Src MAC: {active.srcMac}</div>
+                <div className="truncate">Dst MAC: {active.dstMac}</div>
               </div>
             </div>
 
             {/* L3 IPv4 / Routing Header */}
-            <div className="bg-[#13182a] border border-[#273052] rounded-lg p-2.5 space-y-1">
+            <div className="bg-[#13182a] border border-[#273052] rounded-lg p-2.5 space-y-1 overflow-x-auto">
               <div className="text-[11px] font-semibold text-slate-400">
                 Layer 3 · IPv4 & Routing ({active.routingAlgorithm})
               </div>
@@ -73,7 +73,7 @@ export const InspectorDrawer: React.FC<InspectorDrawerProps> = ({
                 <div>Queue: {active.queueAlgorithm}</div>
               </div>
               {active.sourceRoute && active.sourceRoute.length > 0 && (
-                <div className="text-[11px] font-mono-tabular text-sky-300 pt-1">
+                <div className="text-[11px] font-mono-tabular text-sky-300 pt-1 whitespace-nowrap overflow-x-auto">
                   DSR Route: {active.sourceRoute.join(' → ')}
                 </div>
               )}
