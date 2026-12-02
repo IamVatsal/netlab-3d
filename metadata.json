@@ -1,0 +1,5 @@
+{
+  "name": "NetLab 3D — Interactive Network Simulator",
+  "description": "Interactive 3D networking laboratory for building topologies, simulating TCP/UDP flows, routing protocols, queuing disciplines, and network failures.",
+  "requestFramePermissions": []
+}

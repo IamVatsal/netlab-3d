@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "Topology": {
+      "title": "Topology",
+      "description": "A saved 3D network laboratory topology configuration including nodes, links, and simulation settings.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the topology owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable name of the saved network topology.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief summary of the topology scenario.",
+          "maxLength": 240
+        },
+        "globalNoise": {
+          "type": "number",
+          "description": "Global signal noise / failure probability percentage (0-100)."
+        },
+        "routingAlgorithm": {
+          "type": "string",
+          "description": "Active routing protocol.",
+          "enum": ["DIJKSTRA", "DSDV", "AODV", "DSR"]
+        },
+        "queueAlgorithm": {
+          "type": "string",
+          "description": "Active queue management algorithm.",
+          "enum": ["DROPTAIL", "RED", "FQ"]
+        },
+        "protocol": {
+          "type": "string",
+          "description": "Active transport protocol.",
+          "enum": ["TCP", "UDP"]
+        },
+        "nodes": {
+          "type": "array",
+          "description": "List of network and endpoint device definitions in 3D space."
+        },
+        "links": {
+          "type": "array",
+          "description": "List of point-to-point or multipoint links connecting devices."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when topology was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when topology was last modified."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "name",
+        "description",
+        "globalNoise",
+        "routingAlgorithm",
+        "queueAlgorithm",
+        "protocol",
+        "nodes",
+        "links",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/topologies/{topologyId}": {
+      "schema": {
+        "$ref": "#/entities/Topology"
+      },
+      "description": "User-saved network laboratory topologies."
+    }
+  }
+}

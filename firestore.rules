@@ -1,0 +1,118 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidTopology(data) {
+      return data.keys().hasAll([
+        'ownerUid',
+        'name',
+        'description',
+        'globalNoise',
+        'routingAlgorithm',
+        'queueAlgorithm',
+        'protocol',
+        'nodes',
+        'links',
+        'createdAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'ownerUid',
+        'name',
+        'description',
+        'globalNoise',
+        'routingAlgorithm',
+        'queueAlgorithm',
+        'protocol',
+        'nodes',
+        'links',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.ownerUid is string
+      && data.ownerUid.size() >= 1
+      && data.ownerUid.size() <= 128
+      && data.ownerUid == request.auth.uid
+      && data.name is string
+      && data.name.size() >= 1
+      && data.name.size() <= 80
+      && data.description is string
+      && data.description.size() <= 240
+      && data.globalNoise is number
+      && data.globalNoise >= 0
+      && data.globalNoise <= 100
+      && data.routingAlgorithm in ['DIJKSTRA', 'DSDV', 'AODV', 'DSR']
+      && data.queueAlgorithm in ['DROPTAIL', 'RED', 'FQ']
+      && data.protocol in ['TCP', 'UDP']
+      && data.nodes is list
+      && data.nodes.size() <= 50
+      && (data.nodes.size() == 0 || data.nodes[0] is map)
+      && data.links is list
+      && data.links.size() <= 120
+      && (data.links.size() == 0 || data.links[0] is map)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    match /topologies/{topologyId} {
+      allow get: if isSignedIn()
+        && isValidId(topologyId)
+        && existing().ownerUid == request.auth.uid;
+
+      allow list: if isSignedIn()
+        && existing().ownerUid == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(topologyId)
+        && isValidTopology(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(topologyId)
+        && existing().ownerUid == request.auth.uid
+        && isValidTopology(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'description',
+          'globalNoise',
+          'routingAlgorithm',
+          'queueAlgorithm',
+          'protocol',
+          'nodes',
+          'links',
+          'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(topologyId)
+        && existing().ownerUid == request.auth.uid;
+    }
+  }
+}
